@@ -1,34 +1,51 @@
-# Who's that voice actor? (Voice Actor Finder App)
+# Who's that voice actor?
 
-## About
-* Figure out where you have heard that voice actor before!
-* View other anime that the selected voice actor has been in
-* Add MyAnimeList username to view only completed anime
+* Search anime by English or Japanese title, character or voice actor.
+* Select a character to see who voices them and explore their other roles.
+* Connect MyAnimeList to show only anime you've completed.
 
-* Frontend: React
-* Backend: Python
+<img src="media/main_page.png" alt="Browse popular anime" width="600">
 
-### 1. Search or select an anime
-<img src = "media/main_page.png" width = 600> 
+<details>
+<summary>Characters, voice actors and MyAnimeList</summary>
 
-### 2. Select a character
-<img src = "media/characters.png" width = 600> 
+<img src="media/characters.png" alt="Choose a character" width="600">
+<img src="media/voice_actor_roles.png" alt="Explore other roles" width="600">
+<img src="media/mal_username.png" alt="Connect MyAnimeList" width="600">
 
-### 3. Find out the voice actor and their other roles
-<img src = "media/voice_actor_roles.png" width = 600> 
+</details>
 
-### Add your MyAnimeList username to only display anime you've watched
-<img src = "media/mal_username.png" width = 600> 
+## Docker
 
-## Installation
+From the repository root, run
 
-1. Get a free API Key at [https://myanimelist.net/apiconfig](https://myanimelist.net/apiconfig)
-2. Enter your API in `.env` (root directory)
-   ```
-   MAL_CLIENT_ID = 'ENTER YOUR API';
-   ```
-4. Run using Docker
-   ```
-   docker compose build
-   docker compose up
-   ```
+```sh
+docker compose build
+docker compose up
+```
+
+Open [localhost:3000](http://localhost:3000).
+
+## Local development
+
+Use Node.js 24.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+For a production build, run `npm run build` followed by `npm start`.
+
+## MyAnimeList
+
+Browsing works without a key. To import a public completed list, add your [MyAnimeList client ID](https://myanimelist.net/apiconfig) to `.env` in the repository root for Docker or `frontend/.env.local` for Node.js.
+
+```dotenv
+MAL_CLIENT_ID=your_client_id
+```
+
+## Vercel
+
+Set the project root to `frontend` and select TanStack Start with Node.js 24. Leave the output directory on automatic. Add `MAL_CLIENT_ID` to the project environment variables if needed.
