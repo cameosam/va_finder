@@ -51,3 +51,5 @@ MAL_CLIENT_ID=your_client_id
 ## Vercel
 
 Set the project root to `frontend` and select TanStack Start with Node.js 24. Leave the output directory on automatic. Add `MAL_CLIENT_ID` to the project environment variables if needed. The app now includes the API, so you can remove the old `REACT_APP_BASE_URL` setting.
+
+The former `va-finder-backend` project skips Git deployments via `backend/vercel.json`. Only `frontend` needs to deploy.
