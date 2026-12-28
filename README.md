@@ -1,5 +1,7 @@
 # Who's that voice actor?
 
+[va-finder.vercel.app](https://va-finder.vercel.app/)
+
 * Search anime by English or Japanese title, character or voice actor.
 * Select a character to see who voices them and explore their other roles.
 * Connect MyAnimeList to show only anime you've completed.
@@ -48,4 +50,4 @@ MAL_CLIENT_ID=your_client_id
 
 ## Vercel
 
-Set the project root to `frontend` and select TanStack Start with Node.js 24. Leave the output directory on automatic. Add `MAL_CLIENT_ID` to the project environment variables if needed.
+Set the project root to `frontend` and select TanStack Start with Node.js 24. Leave the output directory on automatic. Add `MAL_CLIENT_ID` to the project environment variables if needed. The app now includes the API, so you can remove the old `REACT_APP_BASE_URL` setting.
