@@ -1,36 +1,55 @@
-# Who's that voice actor? (Voice Actor Finder App)
+# Who's that voice actor?
 
-## About
-* Figure out where you have heard that voice actor before!
-* Add MyAnimeList username to view only completed anime you've seen
-* Available at [va-finder.vercel.app](https://va-finder.vercel.app/)
-* Frontend: React, Backend: Python (MAL/JIKAN API)
+[va-finder.vercel.app](https://va-finder.vercel.app/)
 
-### 1. Search or select an anime
-<img src = "media/main_page.png" width = 600> 
+* Search anime by English or Japanese title, character or voice actor.
+* Select a character to see who voices them and explore their other roles.
+* Connect MyAnimeList to show only anime you've completed.
 
-### 2. Select a character
-<img src = "media/characters.png" width = 600> 
+<img src="media/main_page.png" alt="Browse popular anime" width="600">
 
-### 3. Find out the voice actor and their other roles
-<img src = "media/voice_actor_roles.png" width = 600> 
+<details>
+<summary>Characters, voice actors and MyAnimeList</summary>
 
-### Add your MyAnimeList username to only display anime you've watched
-<img src = "media/mal_username.png" width = 600> 
+<img src="media/characters.png" alt="Choose a character" width="600">
+<img src="media/voice_actor_roles.png" alt="Explore other roles" width="600">
+<img src="media/mal_username.png" alt="Connect MyAnimeList" width="600">
 
-## Installation
+</details>
 
-1. Get a free API Key at [https://myanimelist.net/apiconfig](https://myanimelist.net/apiconfig)
-2. Enter your MAL API Key in `.env` (backend directory)
-   ```
-   MAL_CLIENT_ID = 'ENTER YOUR API';
-   ```
-3. Enter your base URL in `.env` (frontend directory)
-   ```
-   REACT_APP_BASE_URL = 'ENTER YOUR BACKEND URL';
-   ```
-4. Run using Docker
-   ```
-   docker compose build
-   docker compose up
-   ```
+## Docker
+
+From the repository root, run
+
+```sh
+docker compose build
+docker compose up
+```
+
+Open [localhost:3000](http://localhost:3000).
+
+## Local development
+
+Use Node.js 24.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+For a production build, run `npm run build` followed by `npm start`.
+
+## MyAnimeList
+
+Browsing works without a key. To import a public completed list, add your [MyAnimeList client ID](https://myanimelist.net/apiconfig) to `.env` in the repository root for Docker or `frontend/.env.local` for Node.js.
+
+```dotenv
+MAL_CLIENT_ID=your_client_id
+```
+
+## Vercel
+
+Set the project root to `frontend` and select TanStack Start with Node.js 24. Leave the output directory on automatic. Add `MAL_CLIENT_ID` to the project environment variables if needed. The app now includes the API, so you can remove the old `REACT_APP_BASE_URL` setting.
+
+The former `va-finder-backend` project skips Git deployments via `backend/vercel.json`. Only `frontend` needs to deploy.

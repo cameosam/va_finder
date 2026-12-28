@@ -1,0 +1,6 @@
+.env*
+.output
+.nitro
+.tanstack
+tests
+node_modules
